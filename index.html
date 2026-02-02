@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Sound Mixer Simple</title>
+<style>
+body {font-family: Arial; background:#111; color:white; text-align:center; padding:20px;}
+input, button {margin:10px; padding:10px;}
+audio {margin-top:10px;}
+</style>
+</head>
+<body>
+
+<h2>🎧 Sound Mixer Online</h2>
+
+<input type="file" id="sound1" accept="audio/*"><br>
+<input type="file" id="sound2" accept="audio/*"><br>
+
+<button onclick="playMix()">Play Mix</button>
+
+<br>
+<audio id="player" controls></audio>
+
+<script>
+function playMix() {
+  const s1 = document.getElementById("sound1").files[0];
+  const s2 = document.getElementById("sound2").files[0];
+
+  if (!s1 || !s2) {
+    alert("Upload 2 sound dulu!");
+    return;
+  }
+
+  const url1 = URL.createObjectURL(s1);
+  const url2 = URL.createObjectURL(s2);
+
+  const audio1 = new Audio(url1);
+  const audio2 = new Audio(url2);
+
+  audio1.play();
+  audio2.play();
+}
+</script>
+
+</body>
+</html>
